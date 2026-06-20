@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Tracker Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f13;
+      color: #e4e4e7;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #e4e4e7; }
+
+    .hero {
+      text-align: center;
+      padding: 120px 40px 80px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(167,139,250,0.12);
+      color: #a78bfa;
+      border: 1px solid rgba(167,139,250,0.25);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #71717a;
+      max-width: 560px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: white;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(124,58,237,0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: #e4e4e7;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 0 60px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: rgba(167,139,250,0.3);
+      background: rgba(167,139,250,0.05);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #71717a;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      padding: 0 60px 80px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.15));
+      border-color: rgba(167,139,250,0.4);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 16px 0;
+    }
+
+    .price span { font-size: 1rem; font-weight: 400; color: #71717a; }
+
+    .section-label {
+      text-align: center;
+      color: #a78bfa;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+    }
+
+    section { padding: 60px 0; }
+
+    #event-console {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 360px;
+      max-height: 280px;
+      background: rgba(15,15,20,0.95);
+      border: 1px solid rgba(167,139,250,0.3);
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(167,139,250,0.08);
+      border-bottom: 1px solid rgba(167,139,250,0.15);
+    }
+
+    .console-header span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a78bfa;
+    }
+
+    .console-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #a78bfa;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .console-body {
+      padding: 10px;
+      overflow-y: auto;
+      max-height: 220px;
+      font-family: 'Monaco', 'Menlo', monospace;
+      font-size: 0.72rem;
+    }
+
+    .log-entry {
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      animation: slideIn 0.2s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .log-page_view { background: rgba(96,165,250,0.1); color: #60a5fa; }
+    .log-click { background: rgba(167,139,250,0.1); color: #a78bfa; }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #52525b;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">⚡ Acme Analytics</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+    </div>
+    <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Start Free →</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">🚀 Now in Beta — Free to start</div>
+    <h1>Analytics that<br/>actually matter</h1>
+    <p class="subtitle">Real-time session tracking, click heatmaps, and user journey insights — all in one beautiful dashboard.</p>
+    <div class="cta-group">
+      <a href="#" class="btn btn-primary">Get started free</a>
+      <a href="#features" class="btn btn-secondary">See features →</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-label">Features</div>
+    <div class="section-title">Everything you need to understand users</div>
+    <div class="features">
+      <div class="card">
+        <div class="card-icon">📡</div>
+        <h3>Real-time tracking</h3>
+        <p>Watch events stream in live as users interact with your site. No refresh needed.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔥</div>
+        <h3>Click heatmaps</h3>
+        <p>See exactly where users click with beautiful density-based heatmap visualizations.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <h3>Session journeys</h3>
+        <p>Replay every user's path through your site as a chronological event timeline.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Lightweight script</h3>
+        <p>Under 2KB minified. Async loading. Zero impact on your page performance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Privacy-first</h3>
+        <p>No cookies. No personal data. Session IDs stored in localStorage only.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Aggregation APIs</h3>
+        <p>Export your data via a full REST API with auto-generated OpenAPI documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Simple, transparent pricing</div>
+    <div class="pricing">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">$0<span>/mo</span></div>
+        <p style="color: #71717a; margin-bottom: 24px;">Up to 10,000 events/day</p>
+        <a href="#" class="btn btn-secondary" style="width: 100%; justify-content: center;">Get started</a>
+      </div>
+      <div class="pricing-card featured">
+        <h3>Pro</h3>
+        <div class="price" style="background: linear-gradient(135deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">$49<span style="-webkit-text-fill-color: #71717a">/mo</span></div>
+        <p style="color: #71717a; margin-bottom: 24px;">Unlimited events, heatmaps, API access</p>
+        <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Upgrade now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built as a full-stack analytics platform demo · Tracker events visible in console →</p>
+  </footer>
+
+  <div id="event-console">
+    <div class="console-header">
+      <span>📡 Live Event Feed</span>
+      <div class="console-dot"></div>
+    </div>
+    <div class="console-body" id="console-body">
+      <div class="log-entry log-page_view">Waiting for events...</div>
+    </div>
+  </div>
+
+  <script>
+    window.__ATK_DEBUG__ = true;
+    window.__ATK_ENDPOINT__ = 'http://localhost:3001/api/events';
+
+    const origLog = console.log.bind(console);
+    const consoleBody = document.getElementById('console-body');
+
+    function addLogEntry(payload) {
+      if (consoleBody.querySelector('.log-entry:first-child')?.textContent === 'Waiting for events...') {
+        consoleBody.innerHTML = '';
+      }
+      const entry = document.createElement('div');
+      entry.className = `log-entry log-${payload.event_type}`;
+      const coords = payload.coordinates
+        ? ` (${payload.coordinates.x}, ${payload.coordinates.y})`
+        : '';
+      const page = payload.page_url.replace(window.location.origin, '') || '/';
+      entry.textContent = `${payload.event_type === 'page_view' ? '👁' : '🖱'} ${payload.event_type}  ${page}${coords}`;
+      consoleBody.insertBefore(entry, consoleBody.firstChild);
+      if (consoleBody.children.length > 20) {
+        consoleBody.removeChild(consoleBody.lastChild);
+      }
+    }
+
+    console.log = function(...args) {
+      origLog(...args);
+      if (args[0] === '[tracker]' && args[1]) {
+        addLogEntry(args[1]);
+      }
+    };
+  </script>
+
+  <script src="../dist/tracker.min.js"></script>
+
+</body>
+</html>

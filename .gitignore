@@ -1,0 +1,39 @@
+# Dependency Directories
+node_modules/
+**/node_modules/
+
+# Next.js Build Output
+.next/
+**/.next/
+
+# Python Virtual Environment and Cache
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local Environment Variables / Secrets
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Build Outputs (Compiled tracker script is regenerated via build scripts)
+tracker/dist/
+
+# Document Files (Requested to ignore plan.md and dev-notes.md)
+plan.md
+dev-notes.md
+
+# Log Files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pip-log.txt
+
+# System Files
+.DS_Store
+Thumbs.db
